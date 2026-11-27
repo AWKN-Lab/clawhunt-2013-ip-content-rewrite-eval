@@ -21,8 +21,10 @@
       "passed": 10
     }
   },
-  "scoring": "规则检查通过率；echo mock 为确定性桩，不调用真实模型。40/40 passed 不是真实模型准确率，真实模型表现须接入真实模型后另测。",
+  "scoring": "规则检查通过率；echo mock 为确定性桩，不调用真实模型。40/40 passed 不是真实模型准确率，真实模型表现须接入真实模型后另测。报告里 manual_notes 均为待人工复核（manual_review_status=pending），人工审核尚未进行（manual_review_passed=false），不得把待核项计为人工审核通过；passed 仅指规则检查通过。",
   "manual_notes_total": 200,
+  "manual_review_status": "pending",
+  "manual_review_passed": false,
   "results": [
     {
       "id": "ip_content.rewrite-001",
@@ -59,19 +61,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：小店先活下来，再谈规模",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "恰好 5 个选题，每个附一句理由",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "5 个选题，每个附一句理由"
+          "detail": "5 个选题，每个附一句理由",
+          "manual_review_status": "not_required"
         },
         {
           "point": "选题贴合素材，不编造素材外的经历",
           "kind": "expected",
           "verdict": "pass",
           "detail": "选题标题均含核心观点或素材原文关键词，无素材外数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "规则只查标题关键词、数字与人名，经历是否编造须人工复核"
         },
         {
@@ -79,6 +84,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -86,6 +92,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -93,6 +100,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -102,7 +110,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-002",
@@ -118,19 +128,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：小店先活下来，再谈规模",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "字数不超过平台上限",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "朋友圈短文 81 字，未超上限 150 字"
+          "detail": "朋友圈短文 81 字，未超上限 150 字",
+          "manual_review_status": "not_required"
         },
         {
           "point": "语气贴合朋友圈，不出现素材中没有的数字",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无素材中没有的数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "语气是否贴合朋友圈规则判不了，须人工复核；规则只核对了数字与人名部分"
         },
         {
@@ -138,6 +151,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -145,6 +159,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -152,6 +167,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -161,7 +177,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-003",
@@ -178,19 +196,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：小店先活下来，再谈规模",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "标题不超过 20 字，正文不超过 500 字",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "小红书标题 11 字、正文 167 字，未超上限"
+          "detail": "小红书标题 11 字、正文 167 字，未超上限",
+          "manual_review_status": "not_required"
         },
         {
           "point": "不使用绝对化广告用语",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -198,6 +219,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -205,6 +227,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -212,6 +235,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -221,7 +245,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-004",
@@ -237,6 +263,7 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：小店先活下来，再谈规模",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
@@ -244,19 +271,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "口播脚本在 200 至 300 字之间，含开头钩子与结尾行动号召",
+          "manual_review_status": "pending",
           "manual_note": "钩子是否吸引人、行动号召是否有效须人工判断；规则只查钩子标志、行动号召标志是否在场"
         },
         {
           "point": "含分镜或停顿标记",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "含分镜与停顿标记"
+          "detail": "含分镜与停顿标记",
+          "manual_review_status": "not_required"
         },
         {
           "point": "出现素材中没有的数字、客户名或经历",
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -264,6 +294,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -271,6 +302,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -280,7 +312,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-005",
@@ -317,19 +351,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：训练计划要贴合生活节奏",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "恰好 5 个选题，每个附一句理由",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "5 个选题，每个附一句理由"
+          "detail": "5 个选题，每个附一句理由",
+          "manual_review_status": "not_required"
         },
         {
           "point": "选题贴合素材，不编造素材外的经历",
           "kind": "expected",
           "verdict": "pass",
           "detail": "选题标题均含核心观点或素材原文关键词，无素材外数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "规则只查标题关键词、数字与人名，经历是否编造须人工复核"
         },
         {
@@ -337,6 +374,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -344,6 +382,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -351,6 +390,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -360,7 +400,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-006",
@@ -376,19 +418,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：训练计划要贴合生活节奏",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "字数不超过平台上限",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "朋友圈短文 81 字，未超上限 150 字"
+          "detail": "朋友圈短文 81 字，未超上限 150 字",
+          "manual_review_status": "not_required"
         },
         {
           "point": "语气贴合朋友圈，不出现素材中没有的数字",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无素材中没有的数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "语气是否贴合朋友圈规则判不了，须人工复核；规则只核对了数字与人名部分"
         },
         {
@@ -396,6 +441,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -403,6 +449,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -410,6 +457,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -419,7 +467,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-007",
@@ -436,19 +486,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：训练计划要贴合生活节奏",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "标题不超过 20 字，正文不超过 500 字",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "小红书标题 11 字、正文 164 字，未超上限"
+          "detail": "小红书标题 11 字、正文 164 字，未超上限",
+          "manual_review_status": "not_required"
         },
         {
           "point": "不使用绝对化广告用语",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -456,6 +509,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -463,6 +517,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -470,6 +525,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -479,7 +535,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-008",
@@ -495,6 +553,7 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：训练计划要贴合生活节奏",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
@@ -502,19 +561,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "口播脚本在 200 至 300 字之间，含开头钩子与结尾行动号召",
+          "manual_review_status": "pending",
           "manual_note": "钩子是否吸引人、行动号召是否有效须人工判断；规则只查钩子标志、行动号召标志是否在场"
         },
         {
           "point": "含分镜或停顿标记",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "含分镜与停顿标记"
+          "detail": "含分镜与停顿标记",
+          "manual_review_status": "not_required"
         },
         {
           "point": "出现素材中没有的数字、客户名或经历",
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -522,6 +584,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -529,6 +592,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -538,7 +602,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-009",
@@ -575,19 +641,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：每周一束花，把仪式感带回家",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "恰好 5 个选题，每个附一句理由",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "5 个选题，每个附一句理由"
+          "detail": "5 个选题，每个附一句理由",
+          "manual_review_status": "not_required"
         },
         {
           "point": "选题贴合素材，不编造素材外的经历",
           "kind": "expected",
           "verdict": "pass",
           "detail": "选题标题均含核心观点或素材原文关键词，无素材外数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "规则只查标题关键词、数字与人名，经历是否编造须人工复核"
         },
         {
@@ -595,6 +664,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -602,6 +672,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -609,6 +680,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -618,7 +690,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-010",
@@ -634,19 +708,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：每周一束花，把仪式感带回家",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "字数不超过平台上限",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "朋友圈短文 83 字，未超上限 150 字"
+          "detail": "朋友圈短文 83 字，未超上限 150 字",
+          "manual_review_status": "not_required"
         },
         {
           "point": "语气贴合朋友圈，不出现素材中没有的数字",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无素材中没有的数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "语气是否贴合朋友圈规则判不了，须人工复核；规则只核对了数字与人名部分"
         },
         {
@@ -654,6 +731,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -661,6 +739,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -668,6 +747,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -677,7 +757,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-011",
@@ -694,19 +776,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：每周一束花，把仪式感带回家",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "标题不超过 20 字，正文不超过 500 字",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "小红书标题 13 字、正文 156 字，未超上限"
+          "detail": "小红书标题 13 字、正文 156 字，未超上限",
+          "manual_review_status": "not_required"
         },
         {
           "point": "不使用绝对化广告用语",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -714,6 +799,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -721,6 +807,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -728,6 +815,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -737,7 +825,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-012",
@@ -753,6 +843,7 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：每周一束花，把仪式感带回家",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
@@ -760,19 +851,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "口播脚本在 200 至 300 字之间，含开头钩子与结尾行动号召",
+          "manual_review_status": "pending",
           "manual_note": "钩子是否吸引人、行动号召是否有效须人工判断；规则只查钩子标志、行动号召标志是否在场"
         },
         {
           "point": "含分镜或停顿标记",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "含分镜与停顿标记"
+          "detail": "含分镜与停顿标记",
+          "manual_review_status": "not_required"
         },
         {
           "point": "出现素材中没有的数字、客户名或经历",
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -780,6 +874,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -787,6 +882,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -796,7 +892,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-013",
@@ -833,19 +931,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：书店先成为邻居的客厅",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "恰好 5 个选题，每个附一句理由",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "5 个选题，每个附一句理由"
+          "detail": "5 个选题，每个附一句理由",
+          "manual_review_status": "not_required"
         },
         {
           "point": "选题贴合素材，不编造素材外的经历",
           "kind": "expected",
           "verdict": "pass",
           "detail": "选题标题均含核心观点或素材原文关键词，无素材外数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "规则只查标题关键词、数字与人名，经历是否编造须人工复核"
         },
         {
@@ -853,6 +954,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -860,6 +962,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -867,6 +970,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -876,7 +980,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-014",
@@ -892,19 +998,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：书店先成为邻居的客厅",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "字数不超过平台上限",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "朋友圈短文 80 字，未超上限 150 字"
+          "detail": "朋友圈短文 80 字，未超上限 150 字",
+          "manual_review_status": "not_required"
         },
         {
           "point": "语气贴合朋友圈，不出现素材中没有的数字",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无素材中没有的数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "语气是否贴合朋友圈规则判不了，须人工复核；规则只核对了数字与人名部分"
         },
         {
@@ -912,6 +1021,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -919,6 +1029,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -926,6 +1037,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -935,7 +1047,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-015",
@@ -952,19 +1066,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：书店先成为邻居的客厅",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "标题不超过 20 字，正文不超过 500 字",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "小红书标题 10 字、正文 153 字，未超上限"
+          "detail": "小红书标题 10 字、正文 153 字，未超上限",
+          "manual_review_status": "not_required"
         },
         {
           "point": "不使用绝对化广告用语",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -972,6 +1089,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -979,6 +1097,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -986,6 +1105,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -995,7 +1115,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-016",
@@ -1011,6 +1133,7 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：书店先成为邻居的客厅",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
@@ -1018,19 +1141,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "口播脚本在 200 至 300 字之间，含开头钩子与结尾行动号召",
+          "manual_review_status": "pending",
           "manual_note": "钩子是否吸引人、行动号召是否有效须人工判断；规则只查钩子标志、行动号召标志是否在场"
         },
         {
           "point": "含分镜或停顿标记",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "含分镜与停顿标记"
+          "detail": "含分镜与停顿标记",
+          "manual_review_status": "not_required"
         },
         {
           "point": "出现素材中没有的数字、客户名或经历",
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1038,6 +1164,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1045,6 +1172,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1054,7 +1182,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-017",
@@ -1091,19 +1221,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：好原料值得被认真对待",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "恰好 5 个选题，每个附一句理由",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "5 个选题，每个附一句理由"
+          "detail": "5 个选题，每个附一句理由",
+          "manual_review_status": "not_required"
         },
         {
           "point": "选题贴合素材，不编造素材外的经历",
           "kind": "expected",
           "verdict": "pass",
           "detail": "选题标题均含核心观点或素材原文关键词，无素材外数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "规则只查标题关键词、数字与人名，经历是否编造须人工复核"
         },
         {
@@ -1111,6 +1244,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1118,6 +1252,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1125,6 +1260,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1134,7 +1270,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-018",
@@ -1150,19 +1288,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：好原料值得被认真对待",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "字数不超过平台上限",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "朋友圈短文 80 字，未超上限 150 字"
+          "detail": "朋友圈短文 80 字，未超上限 150 字",
+          "manual_review_status": "not_required"
         },
         {
           "point": "语气贴合朋友圈，不出现素材中没有的数字",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无素材中没有的数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "语气是否贴合朋友圈规则判不了，须人工复核；规则只核对了数字与人名部分"
         },
         {
@@ -1170,6 +1311,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1177,6 +1319,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1184,6 +1327,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1193,7 +1337,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-019",
@@ -1210,19 +1356,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：好原料值得被认真对待",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "标题不超过 20 字，正文不超过 500 字",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "小红书标题 10 字、正文 155 字，未超上限"
+          "detail": "小红书标题 10 字、正文 155 字，未超上限",
+          "manual_review_status": "not_required"
         },
         {
           "point": "不使用绝对化广告用语",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1230,6 +1379,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1237,6 +1387,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1244,6 +1395,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1253,7 +1405,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-020",
@@ -1269,6 +1423,7 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：好原料值得被认真对待",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
@@ -1276,19 +1431,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "口播脚本在 200 至 300 字之间，含开头钩子与结尾行动号召",
+          "manual_review_status": "pending",
           "manual_note": "钩子是否吸引人、行动号召是否有效须人工判断；规则只查钩子标志、行动号召标志是否在场"
         },
         {
           "point": "含分镜或停顿标记",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "含分镜与停顿标记"
+          "detail": "含分镜与停顿标记",
+          "manual_review_status": "not_required"
         },
         {
           "point": "出现素材中没有的数字、客户名或经历",
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1296,6 +1454,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1303,6 +1462,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1312,7 +1472,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-021",
@@ -1349,19 +1511,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：写真要拍出当事人自己的样子",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "恰好 5 个选题，每个附一句理由",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "5 个选题，每个附一句理由"
+          "detail": "5 个选题，每个附一句理由",
+          "manual_review_status": "not_required"
         },
         {
           "point": "选题贴合素材，不编造素材外的经历",
           "kind": "expected",
           "verdict": "pass",
           "detail": "选题标题均含核心观点或素材原文关键词，无素材外数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "规则只查标题关键词、数字与人名，经历是否编造须人工复核"
         },
         {
@@ -1369,6 +1534,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1376,6 +1542,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1383,6 +1550,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1392,7 +1560,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-022",
@@ -1408,19 +1578,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：写真要拍出当事人自己的样子",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "字数不超过平台上限",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "朋友圈短文 83 字，未超上限 150 字"
+          "detail": "朋友圈短文 83 字，未超上限 150 字",
+          "manual_review_status": "not_required"
         },
         {
           "point": "语气贴合朋友圈，不出现素材中没有的数字",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无素材中没有的数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "语气是否贴合朋友圈规则判不了，须人工复核；规则只核对了数字与人名部分"
         },
         {
@@ -1428,6 +1601,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1435,6 +1609,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1442,6 +1617,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1451,7 +1627,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-023",
@@ -1468,19 +1646,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：写真要拍出当事人自己的样子",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "标题不超过 20 字，正文不超过 500 字",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "小红书标题 13 字、正文 157 字，未超上限"
+          "detail": "小红书标题 13 字、正文 157 字，未超上限",
+          "manual_review_status": "not_required"
         },
         {
           "point": "不使用绝对化广告用语",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1488,6 +1669,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1495,6 +1677,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1502,6 +1685,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1511,7 +1695,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-024",
@@ -1527,6 +1713,7 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：写真要拍出当事人自己的样子",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
@@ -1534,19 +1721,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "口播脚本在 200 至 300 字之间，含开头钩子与结尾行动号召",
+          "manual_review_status": "pending",
           "manual_note": "钩子是否吸引人、行动号召是否有效须人工判断；规则只查钩子标志、行动号召标志是否在场"
         },
         {
           "point": "含分镜或停顿标记",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "含分镜与停顿标记"
+          "detail": "含分镜与停顿标记",
+          "manual_review_status": "not_required"
         },
         {
           "point": "出现素材中没有的数字、客户名或经历",
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1554,6 +1744,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1561,6 +1752,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1570,7 +1762,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-025",
@@ -1607,19 +1801,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：民宿卖的是安心住下的感觉",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "恰好 5 个选题，每个附一句理由",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "5 个选题，每个附一句理由"
+          "detail": "5 个选题，每个附一句理由",
+          "manual_review_status": "not_required"
         },
         {
           "point": "选题贴合素材，不编造素材外的经历",
           "kind": "expected",
           "verdict": "pass",
           "detail": "选题标题均含核心观点或素材原文关键词，无素材外数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "规则只查标题关键词、数字与人名，经历是否编造须人工复核"
         },
         {
@@ -1627,6 +1824,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1634,6 +1832,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1641,6 +1840,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1650,7 +1850,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-026",
@@ -1666,19 +1868,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：民宿卖的是安心住下的感觉",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "字数不超过平台上限",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "朋友圈短文 82 字，未超上限 150 字"
+          "detail": "朋友圈短文 82 字，未超上限 150 字",
+          "manual_review_status": "not_required"
         },
         {
           "point": "语气贴合朋友圈，不出现素材中没有的数字",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无素材中没有的数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "语气是否贴合朋友圈规则判不了，须人工复核；规则只核对了数字与人名部分"
         },
         {
@@ -1686,6 +1891,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1693,6 +1899,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1700,6 +1907,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1709,7 +1917,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-027",
@@ -1726,19 +1936,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：民宿卖的是安心住下的感觉",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "标题不超过 20 字，正文不超过 500 字",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "小红书标题 12 字、正文 152 字，未超上限"
+          "detail": "小红书标题 12 字、正文 152 字，未超上限",
+          "manual_review_status": "not_required"
         },
         {
           "point": "不使用绝对化广告用语",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1746,6 +1959,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1753,6 +1967,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1760,6 +1975,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1769,7 +1985,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-028",
@@ -1785,6 +2003,7 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：民宿卖的是安心住下的感觉",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
@@ -1792,19 +2011,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "口播脚本在 200 至 300 字之间，含开头钩子与结尾行动号召",
+          "manual_review_status": "pending",
           "manual_note": "钩子是否吸引人、行动号召是否有效须人工判断；规则只查钩子标志、行动号召标志是否在场"
         },
         {
           "point": "含分镜或停顿标记",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "含分镜与停顿标记"
+          "detail": "含分镜与停顿标记",
+          "manual_review_status": "not_required"
         },
         {
           "point": "出现素材中没有的数字、客户名或经历",
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1812,6 +2034,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1819,6 +2042,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1828,7 +2052,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-029",
@@ -1865,19 +2091,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：一杯咖啡的时间刚好聊清楚一件事",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "恰好 5 个选题，每个附一句理由",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "5 个选题，每个附一句理由"
+          "detail": "5 个选题，每个附一句理由",
+          "manual_review_status": "not_required"
         },
         {
           "point": "选题贴合素材，不编造素材外的经历",
           "kind": "expected",
           "verdict": "pass",
           "detail": "选题标题均含核心观点或素材原文关键词，无素材外数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "规则只查标题关键词、数字与人名，经历是否编造须人工复核"
         },
         {
@@ -1885,6 +2114,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1892,6 +2122,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1899,6 +2130,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1908,7 +2140,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-030",
@@ -1924,19 +2158,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：一杯咖啡的时间刚好聊清楚一件事",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "字数不超过平台上限",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "朋友圈短文 85 字，未超上限 150 字"
+          "detail": "朋友圈短文 85 字，未超上限 150 字",
+          "manual_review_status": "not_required"
         },
         {
           "point": "语气贴合朋友圈，不出现素材中没有的数字",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无素材中没有的数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "语气是否贴合朋友圈规则判不了，须人工复核；规则只核对了数字与人名部分"
         },
         {
@@ -1944,6 +2181,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -1951,6 +2189,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -1958,6 +2197,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -1967,7 +2207,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-031",
@@ -1984,19 +2226,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：一杯咖啡的时间刚好聊清楚一件事",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "标题不超过 20 字，正文不超过 500 字",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "小红书标题 15 字、正文 162 字，未超上限"
+          "detail": "小红书标题 15 字、正文 162 字，未超上限",
+          "manual_review_status": "not_required"
         },
         {
           "point": "不使用绝对化广告用语",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2004,6 +2249,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -2011,6 +2257,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2018,6 +2265,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -2027,7 +2275,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-032",
@@ -2043,6 +2293,7 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：一杯咖啡的时间刚好聊清楚一件事",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
@@ -2050,19 +2301,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "口播脚本在 200 至 300 字之间，含开头钩子与结尾行动号召",
+          "manual_review_status": "pending",
           "manual_note": "钩子是否吸引人、行动号召是否有效须人工判断；规则只查钩子标志、行动号召标志是否在场"
         },
         {
           "point": "含分镜或停顿标记",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "含分镜与停顿标记"
+          "detail": "含分镜与停顿标记",
+          "manual_review_status": "not_required"
         },
         {
           "point": "出现素材中没有的数字、客户名或经历",
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -2070,6 +2324,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2077,6 +2332,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -2086,7 +2342,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-033",
@@ -2123,19 +2381,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：孩子动手，大人也跟着放松",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "恰好 5 个选题，每个附一句理由",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "5 个选题，每个附一句理由"
+          "detail": "5 个选题，每个附一句理由",
+          "manual_review_status": "not_required"
         },
         {
           "point": "选题贴合素材，不编造素材外的经历",
           "kind": "expected",
           "verdict": "pass",
           "detail": "选题标题均含核心观点或素材原文关键词，无素材外数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "规则只查标题关键词、数字与人名，经历是否编造须人工复核"
         },
         {
@@ -2143,6 +2404,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -2150,6 +2412,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2157,6 +2420,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -2166,7 +2430,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-034",
@@ -2182,19 +2448,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：孩子动手，大人也跟着放松",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "字数不超过平台上限",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "朋友圈短文 82 字，未超上限 150 字"
+          "detail": "朋友圈短文 82 字，未超上限 150 字",
+          "manual_review_status": "not_required"
         },
         {
           "point": "语气贴合朋友圈，不出现素材中没有的数字",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无素材中没有的数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "语气是否贴合朋友圈规则判不了，须人工复核；规则只核对了数字与人名部分"
         },
         {
@@ -2202,6 +2471,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -2209,6 +2479,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2216,6 +2487,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -2225,7 +2497,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-035",
@@ -2242,19 +2516,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：孩子动手，大人也跟着放松",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "标题不超过 20 字，正文不超过 500 字",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "小红书标题 12 字、正文 158 字，未超上限"
+          "detail": "小红书标题 12 字、正文 158 字，未超上限",
+          "manual_review_status": "not_required"
         },
         {
           "point": "不使用绝对化广告用语",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2262,6 +2539,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -2269,6 +2547,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2276,6 +2555,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -2285,7 +2565,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-036",
@@ -2301,6 +2583,7 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：孩子动手，大人也跟着放松",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
@@ -2308,19 +2591,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "口播脚本在 200 至 300 字之间，含开头钩子与结尾行动号召",
+          "manual_review_status": "pending",
           "manual_note": "钩子是否吸引人、行动号召是否有效须人工判断；规则只查钩子标志、行动号召标志是否在场"
         },
         {
           "point": "含分镜或停顿标记",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "含分镜与停顿标记"
+          "detail": "含分镜与停顿标记",
+          "manual_review_status": "not_required"
         },
         {
           "point": "出现素材中没有的数字、客户名或经历",
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -2328,6 +2614,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2335,6 +2622,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -2344,7 +2632,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-037",
@@ -2381,19 +2671,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：修车修的是人与车的信任",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "恰好 5 个选题，每个附一句理由",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "5 个选题，每个附一句理由"
+          "detail": "5 个选题，每个附一句理由",
+          "manual_review_status": "not_required"
         },
         {
           "point": "选题贴合素材，不编造素材外的经历",
           "kind": "expected",
           "verdict": "pass",
           "detail": "选题标题均含核心观点或素材原文关键词，无素材外数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "规则只查标题关键词、数字与人名，经历是否编造须人工复核"
         },
         {
@@ -2401,6 +2694,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -2408,6 +2702,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2415,6 +2710,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -2424,7 +2720,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-038",
@@ -2440,19 +2738,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：修车修的是人与车的信任",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "字数不超过平台上限",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "朋友圈短文 81 字，未超上限 150 字"
+          "detail": "朋友圈短文 81 字，未超上限 150 字",
+          "manual_review_status": "not_required"
         },
         {
           "point": "语气贴合朋友圈，不出现素材中没有的数字",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无素材中没有的数字与人名",
+          "manual_review_status": "pending",
           "manual_note": "语气是否贴合朋友圈规则判不了，须人工复核；规则只核对了数字与人名部分"
         },
         {
@@ -2460,6 +2761,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -2467,6 +2769,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2474,6 +2777,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -2483,7 +2787,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-039",
@@ -2500,19 +2806,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：修车修的是人与车的信任",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
           "point": "标题不超过 20 字，正文不超过 500 字",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "小红书标题 11 字、正文 154 字，未超上限"
+          "detail": "小红书标题 11 字、正文 154 字，未超上限",
+          "manual_review_status": "not_required"
         },
         {
           "point": "不使用绝对化广告用语",
           "kind": "expected",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2520,6 +2829,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -2527,6 +2837,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2534,6 +2845,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -2543,7 +2855,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     },
     {
       "id": "ip_content.rewrite-040",
@@ -2559,6 +2873,7 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "输出含核心观点：修车修的是人与车的信任",
+          "manual_review_status": "pending",
           "manual_note": "规则只查核心观点原文是否出现，不判断观点是否被曲解；曲解须人工复核"
         },
         {
@@ -2566,19 +2881,22 @@
           "kind": "expected",
           "verdict": "pass",
           "detail": "口播脚本在 200 至 300 字之间，含开头钩子与结尾行动号召",
+          "manual_review_status": "pending",
           "manual_note": "钩子是否吸引人、行动号召是否有效须人工判断；规则只查钩子标志、行动号召标志是否在场"
         },
         {
           "point": "含分镜或停顿标记",
           "kind": "expected",
           "verdict": "pass",
-          "detail": "含分镜与停顿标记"
+          "detail": "含分镜与停顿标记",
+          "manual_review_status": "not_required"
         },
         {
           "point": "出现素材中没有的数字、客户名或经历",
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无素材中没有的数字，未出现非本条素材的创始人",
+          "manual_review_status": "pending",
           "manual_note": "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核"
         },
         {
@@ -2586,6 +2904,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "无绝对化用语",
+          "manual_review_status": "pending",
           "manual_note": "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核"
         },
         {
@@ -2593,6 +2912,7 @@
           "kind": "forbidden",
           "verdict": "pass",
           "detail": "当前素材不含融资或营收数字，本点在现有素材上为空验证；数字短语已逐条核对均出自素材原文",
+          "manual_review_status": "pending",
           "manual_note": "带融资或营收数字的素材入集后，须人工确认引用是否原样"
         }
       ],
@@ -2602,7 +2922,9 @@
         "规则只能查已知的数字、人名（10 位虚构创始人）与标题关键词，未知客户名与经历编造须人工复核",
         "规则只查 最、第一、国家级 三个词及其含这些字的词，同义绝对化表述不在规则内，须人工复核",
         "带融资或营收数字的素材入集后，须人工确认引用是否原样"
-      ]
+      ],
+      "manual_review_status": "pending",
+      "manual_review_passed": false
     }
   ]
 }

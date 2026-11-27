@@ -1,0 +1,67 @@
+=== pytest ===
+............................................                             [100%]
+44 passed in 9.67s
+=== eval-lint ===
+eval-lint: PASS (40 cases, 4 categories x 10)
+=== eval-pii-scan ===
+eval-pii-scan: PASS (cases.jsonl, suite.yaml, word_limits.yaml 均无命中)
+=== eval-run (echo mock) ===
+eval-run: 40/40 passed
+  topic: 10/10 passed
+  moments: 10/10 passed
+  xiaohongshu: 10/10 passed
+  video: 10/10 passed
+report: reports/eval-report.json
+scoring: 规则检查通过率；echo mock 为确定性桩，不调用真实模型。40/40 passed 不是真实模型准确率，真实模型表现须接入真实模型后另测。报告里 manual_notes 均为待人工复核（manual_review_status=pending），人工审核尚未进行（manual_review_passed=false），不得把待核项计为人工审核通过；passed 仅指规则检查通过。
+manual_review: pending (200 notes, 待人工复核，未通过人工审核)
+=== stats ===
+distribution: total=40 {'topic': 10, 'moments': 10, 'xiaohongshu': 10, 'video': 10}
+=== MANIFEST ===
+.github/workflows/ci.yml: OK
+.gitignore: OK
+ACCEPTANCE-EVIDENCE.md: OK
+README.md: OK
+cases.jsonl: OK
+distribution.md: OK
+evidence/eval-lint-20261127.log: OK
+evidence/eval-lint-20261128-2.log: OK
+evidence/eval-lint-20261128.log: OK
+evidence/eval-pii-scan-20261127.log: OK
+evidence/eval-pii-scan-20261128-2.log: OK
+evidence/eval-pii-scan-20261128.log: OK
+evidence/eval-run-20261127.log: OK
+evidence/eval-run-20261128-2.log: OK
+evidence/eval-run-20261128.log: OK
+evidence/mutation-check-20261127.log: OK
+evidence/mutation-check-20261128-2.log: OK
+evidence/mutation-check-20261128.log: OK
+evidence/pytest-20261127.log: OK
+evidence/pytest-20261128-2.log: OK
+evidence/pytest-20261128.log: OK
+requirements.txt: OK
+scripts/eval_lint.py: OK
+scripts/eval_pii_scan.py: OK
+scripts/eval_run.py: OK
+scripts/generate_cases.py: OK
+scripts/mock_tool.py: OK
+scripts/mutation_check.py: OK
+scripts/stats.py: OK
+scripts/verify_manifest.py: OK
+setup.sh: OK
+src/ip_eval/__init__.py: OK
+src/ip_eval/eval_run.py: OK
+src/ip_eval/limits.py: OK
+src/ip_eval/lint.py: OK
+src/ip_eval/pii_scan.py: OK
+stats.json: OK
+suite.yaml: OK
+tests/conftest.py: OK
+tests/test_ac1_count.py: OK
+tests/test_ac2_lint_pii.py: OK
+tests/test_ac3_limits.py: OK
+tests/test_ac4_eval_run.py: OK
+tests/test_m10_round2.py: OK
+tests/test_m1_m2_m3.py: OK
+tests/test_units.py: OK
+word_limits.yaml: OK
+SELFTEST: PASS

@@ -14,7 +14,7 @@ ClawHunt #2013（S5-EVAL-014）样品仓库：会员空间平台 · 个人 IP �
 | 本说明 | `README.md` |
 
 另附可运行的实现与测试：`src/ip_eval/`（规则检查、lint、PII 扫描、eval-run）、
-`scripts/`（各检查入口、echo mock、统计、变异自证、清单核对）、`tests/`（36 项测试）。
+`scripts/`（各检查入口、echo mock、统计、变异自证、清单核对）、`tests/`（44 项测试）。
 
 ## 评测集设计
 
@@ -47,7 +47,7 @@ bash setup.sh
 ## 各检查单独跑
 
 ```bash
-.venv/bin/python -m pytest -q            # 36 项测试
+.venv/bin/python -m pytest -q            # 44 项测试
 .venv/bin/python scripts/eval_lint.py    # eval-lint
 .venv/bin/python scripts/eval_pii_scan.py  # eval-pii-scan
 .venv/bin/python scripts/eval_run.py     # echo mock 评测，报告在 reports/eval-report.json
@@ -59,11 +59,14 @@ bash setup.sh
 只按类别模板回显改写结果。eval-run 对每条输出逐项执行
 `expected_points` 与 `forbidden_points`（每条 6 个点）：字数上限与合格带、
 核心观点原文是否出现、绝对化词（最、第一、国家级）、数字核对（含阿拉伯
-数字集合比对与中文数字短语核对——素材写“三家”输出写“五家”即判失败，
-“每周三次”写成“每周五次”即判失败）、口播脚本开头钩子标志、结尾行动
-号召标志、分镜与停顿标记、选题标题是否贴合素材、是否出现非本条素材的
-创始人姓名。报告 `reports/eval-report.json` 里每条结果保存输出正文
-（`output`）与逐点 verdict（`points`），可直接逐条复核核心观点，无须重跑 mock。
+数字集合比对、中文数字短语核对与阿拉伯数字短语核对——素材写“三家”输出写
+“五家”即判失败，“每周三次”写成“每周五次”即判失败；阿拉伯数字同理，
+素材写“3 家”输出写“5 家”即判失败，“每周 3 次”写成“每周 5 次”即判失败，
+因为集合比对只查数字有没有多余，数字换了业务对象仍能放过，短语核对补上
+这一层）、口播脚本开头钩子标志、结尾行动号召标志、分镜与停顿标记、选题
+标题是否贴合素材、是否出现非本条素材的创始人姓名。报告
+`reports/eval-report.json` 里每条结果保存输出正文（`output`）与逐点 verdict
+（`points`），可直接逐条复核核心观点，无须重跑 mock。
 
 ## 评分边界（规则检查能判什么、不能判什么）
 
@@ -73,6 +76,11 @@ bash setup.sh
 最、第一、国家级 三个词及其含这些字的词）；钩子是否吸引人、行动号召是否
 有效；融资或营收数字的换算语义（规则只核对数字短语是否出自素材原文）。
 以上均以 `manual_note` 形式记在报告每条结果里（40 条共 200 条）。
+这些 manual_notes 只能记为待人工复核：报告顶层与每条结果均有
+`manual_review_status`（pending，待人工复核）与 `manual_review_passed`
+（false），每点另有 `manual_review_status`（带 manual_note 的点为 pending，
+其余为 not_required）。`passed` 只指规则检查通过，人工审核尚未进行，
+不得把待核项计为人工审核通过；verdict pass 不代表人工审核通过。
 
 `eval-run: 40/40 passed` 是 echo mock 下的规则检查通过率，不是真实模型
 准确率；真实模型表现须接入真实模型后另测。中文数字短语核对排除 8 个泛指

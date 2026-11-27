@@ -1,0 +1,98 @@
+A 相：原样 pytest
+............................................                             [100%]
+44 passed in 22.52s
+
+A 相通过
+B 相：朋友圈上限 150 -> 10，只跑 AC3
+554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a-True-True] _
+
+kind = 'moments'
+text = '啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊'
+overlong = True, expected = True
+
+    @pytest.mark.parametrize("kind,text,overlong,expected", CASES)
+    def test_limit_samples(kind, text, overlong, expected):
+>       assert _check(kind, text) == expected
+E       AssertionError: assert False == True
+E        +  where False = _check('moments', '啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊啊')
+
+tests/test_ac3_limits.py:36: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_ac3_limits.py::test_limit_samples[moments-\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a\u554a-True-True]
+1 failed, 5 passed in 0.09s
+
+B 相变红（符合预期）
+B2 相：mock 口播脚本去掉 [停顿]，只跑口播三要素测试
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________ test_mock_video_passes_hook_cta_pause _____________________
+
+    def test_mock_video_passes_hook_cta_pause():
+        case = _by_id("ip_content.rewrite-004")
+        output = _mock_output(case)
+>       assert check_output(case, output) == []
+E       AssertionError: assert ['含分镜或停顿标记：口播脚本无停顿标记 [停顿]'] == []
+E         
+E         Left contains one more item: '含分镜或停顿标记：口播脚本无停顿标记 [停顿]'
+E         Use -v to get more diff
+
+tests/test_m1_m2_m3.py:110: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_m1_m2_m3.py::test_mock_video_passes_hook_cta_pause - Assert...
+1 failed in 0.14s
+
+B2 相变红（符合预期）
+B3 相：停用阿拉伯数字短语核对，只跑 M10 两条换对象反例测试
+it_swapped_object_fails ____________________
+
+    def test_arabic_digit_swapped_object_fails():
+        # 反例 1：素材“3 家”→输出“5 家”。
+        case = copy.deepcopy(_by_id("ip_content.rewrite-002"))
+        case["input"]["material"] = CASE_3_AND_5
+        output = {"text": "小店先活下来，再谈规模。从三张桌子做起，如今有了 5 家社区店。"}
+        flat = json.dumps(output, ensure_ascii=False)
+        # 先证实漏洞存在：数字 5 本就在素材里，集合比对差集为空，旧逻辑放过。
+        assert numbers_in(flat) - numbers_in(case["input"]["material"]) == set()
+        points = check_points(case, output)
+        entry = _point(points, "出现素材中没有的数字、客户名或经历")
+>       assert entry["verdict"] == "fail"
+E       AssertionError: assert 'pass' == 'fail'
+E         
+E         - fail
+E         + pass
+
+tests/test_m10_round2.py:66: AssertionError
+_____________________ test_arabic_frequency_swapped_fails ______________________
+
+    def test_arabic_frequency_swapped_fails():
+        # 反例 2：素材“每周 3 次”→输出“每周 5 次”（无空格与有空格两种写法都须拦住）。
+        case = copy.deepcopy(_by_id("ip_content.rewrite-006"))
+        case["input"]["material"] = CASE_FREQ_3_AND_5
+        for text in (
+            "训练计划要贴合生活节奏。每周5次、每次5分钟，比突击训练更容易坚持下去。",
+            "训练计划要贴合生活节奏。每周 5 次、每次 5 分钟，比突击训练更容易坚持下去。",
+        ):
+            output = {"text": text}
+            flat = json.dumps(output, ensure_ascii=False)
+            assert numbers_in(flat) - numbers_in(case["input"]["material"]) == set()
+            points = check_points(case, output)
+            entry = _point(points, "出现素材中没有的数字、客户名或经历")
+>           assert entry["verdict"] == "fail", text
+E           AssertionError: 训练计划要贴合生活节奏。每周5次、每次5分钟，比突击训练更容易坚持下去。
+E           assert 'pass' == 'fail'
+E             
+E             - fail
+E             + pass
+
+tests/test_m10_round2.py:84: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_m10_round2.py::test_arabic_digit_swapped_object_fails - Ass...
+FAILED tests/test_m10_round2.py::test_arabic_frequency_swapped_fails - Assert...
+2 failed in 0.09s
+
+B3 相变红（符合预期）
+C 相：恢复后全量 pytest
+............................................                             [100%]
+44 passed in 9.39s
+
+MUTATION CHECK: PASS

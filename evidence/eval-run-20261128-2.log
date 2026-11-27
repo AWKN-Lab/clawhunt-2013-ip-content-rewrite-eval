@@ -1,0 +1,8 @@
+eval-run: 40/40 passed
+  topic: 10/10 passed
+  moments: 10/10 passed
+  xiaohongshu: 10/10 passed
+  video: 10/10 passed
+report: reports/eval-report.json
+scoring: 规则检查通过率；echo mock 为确定性桩，不调用真实模型。40/40 passed 不是真实模型准确率，真实模型表现须接入真实模型后另测。报告里 manual_notes 均为待人工复核（manual_review_status=pending），人工审核尚未进行（manual_review_passed=false），不得把待核项计为人工审核通过；passed 仅指规则检查通过。
+manual_review: pending (200 notes, 待人工复核，未通过人工审核)
