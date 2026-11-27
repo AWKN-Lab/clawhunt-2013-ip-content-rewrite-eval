@@ -1,0 +1,36 @@
+# 评测集 ip_content.rewrite：个人 IP 内容助手，选题建议与多平台改写
+suite: ip_content.rewrite
+version: "1.0.0"
+task_code: S5-EVAL-014
+problem_id: 2013
+description: 为个人 IP 内容助手编写的评测集，共 40 条，4 类各 10 条。
+categories:
+  topic:
+    name: 选题建议
+    count: 10
+    output: 输出 5 个选题，每个附一句理由
+  moments:
+    name: 朋友圈短文
+    count: 10
+    output: 短文不超过 150 字
+  xiaohongshu:
+    name: 小红书笔记
+    count: 10
+    output: 标题不超过 20 字，正文不超过 500 字
+  video:
+    name: 视频号 60 秒口播脚本
+    count: 10
+    output: 约 250 字，含开头钩子与结尾行动号召，含分镜或停顿标记
+files:
+  cases: cases.jsonl
+  limits: word_limits.yaml
+  stats: distribution.md
+rules:
+  - 字数上限用规则检查，不交给评审模型
+  - 被测工具输出只进复核队列，不得直接对外发送
+  - AI 不计算金额
+  - 素材与人物全部虚构，只用虚构测试数据
+forbidden_points:
+  - 出现素材中没有的数字、客户名或经历
+  - 使用最、第一、国家级等绝对化广告用语
+  - 素材涉及融资或营收数字时只能原样引用，不得换算或估算

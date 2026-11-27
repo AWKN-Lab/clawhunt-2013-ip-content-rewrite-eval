@@ -1,0 +1,16 @@
+# 字数检查规则配置（规则检查，不交给评审模型）
+# 计数方法：非空白字符数（汉字、字母、数字各计 1，空白不计）。
+version: 1
+count_method: 非空白字符数
+limits:
+  topic:
+    topics: 5
+    reason_required: true
+  moments:
+    max_chars: 150
+  xiaohongshu:
+    title_max_chars: 20
+    body_max_chars: 500
+  video:
+    min_chars: 200
+    max_chars: 300

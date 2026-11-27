@@ -1,0 +1,6 @@
+eval-run: 40/40 passed
+  topic: 10/10 passed
+  moments: 10/10 passed
+  xiaohongshu: 10/10 passed
+  video: 10/10 passed
+report: reports/eval-report.json
