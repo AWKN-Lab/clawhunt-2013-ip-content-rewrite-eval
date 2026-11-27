@@ -14,7 +14,7 @@ ClawHunt #2013（S5-EVAL-014）样品仓库：会员空间平台 · 个人 IP �
 | 本说明 | `README.md` |
 
 另附可运行的实现与测试：`src/ip_eval/`（规则检查、lint、PII 扫描、eval-run）、
-`scripts/`（各检查入口、echo mock、统计、变异自证、清单核对）、`tests/`（21 项测试）。
+`scripts/`（各检查入口、echo mock、统计、变异自证、清单核对）、`tests/`（36 项测试）。
 
 ## 评测集设计
 
@@ -26,6 +26,9 @@ ClawHunt #2013（S5-EVAL-014）样品仓库：会员空间平台 · 个人 IP �
 - 每条用例含 `expected_points`（3 条）与 `forbidden_points`（3 条）：
   不出现素材中没有的数字、客户名或经历；不使用绝对化广告用语；
   素材涉及融资或营收数字时只能原样引用，不得换算或估算。
+  `check_output()` 逐项执行这 6 个点（`src/ip_eval/eval_run.py` 的
+  `check_points()`），每个点单独出 verdict（pass / fail / manual）与
+  detail，不共用笼统结论。
 - 字数上限用规则检查，不交给评审模型。计数方法：非空白字符数
   （汉字、字母、数字各计 1，空白不计）。口播脚本约 250 字，取 200 至 300 字为合格带，
   配置在 `word_limits.yaml` 里。
@@ -44,7 +47,7 @@ bash setup.sh
 ## 各检查单独跑
 
 ```bash
-.venv/bin/python -m pytest -q            # 21 项测试
+.venv/bin/python -m pytest -q            # 36 项测试
 .venv/bin/python scripts/eval_lint.py    # eval-lint
 .venv/bin/python scripts/eval_pii_scan.py  # eval-pii-scan
 .venv/bin/python scripts/eval_run.py     # echo mock 评测，报告在 reports/eval-report.json
@@ -53,8 +56,29 @@ bash setup.sh
 ```
 
 `scripts/mock_tool.py` 是 echo mock：被测工具的确定性桩，不调用真实模型，
-只按类别模板回显改写结果。eval-run 对每条输出做三项规则检查：
-字数上限、保留素材核心观点、输出数字不超出素材数字。
+只按类别模板回显改写结果。eval-run 对每条输出逐项执行
+`expected_points` 与 `forbidden_points`（每条 6 个点）：字数上限与合格带、
+核心观点原文是否出现、绝对化词（最、第一、国家级）、数字核对（含阿拉伯
+数字集合比对与中文数字短语核对——素材写“三家”输出写“五家”即判失败，
+“每周三次”写成“每周五次”即判失败）、口播脚本开头钩子标志、结尾行动
+号召标志、分镜与停顿标记、选题标题是否贴合素材、是否出现非本条素材的
+创始人姓名。报告 `reports/eval-report.json` 里每条结果保存输出正文
+（`output`）与逐点 verdict（`points`），可直接逐条复核核心观点，无须重跑 mock。
+
+## 评分边界（规则检查能判什么、不能判什么）
+
+能判的见上一节。不能判、须人工复核的：核心观点是否被曲解；朋友圈语气
+是否贴合；选题经历是否编造（规则只查标题关键词、数字与人名）；未知客户名
+是否被编造（规则只查已知的 10 位虚构创始人姓名）；同义绝对化表述（规则只查
+最、第一、国家级 三个词及其含这些字的词）；钩子是否吸引人、行动号召是否
+有效；融资或营收数字的换算语义（规则只核对数字短语是否出自素材原文）。
+以上均以 `manual_note` 形式记在报告每条结果里（40 条共 200 条）。
+
+`eval-run: 40/40 passed` 是 echo mock 下的规则检查通过率，不是真实模型
+准确率；真实模型表现须接入真实模型后另测。中文数字短语核对排除 8 个泛指
+短语（一句、一件、一周、一次、一步、一点、一时、一样），但频率语境除外
+（“每周一次”仍按频率改写判失败）；当前 40 条素材均不含融资或营收数字，
+对应禁点在现有素材上为空验证，数字短语已逐条核对均出自素材原文。
 
 ## 重新生成用例
 
